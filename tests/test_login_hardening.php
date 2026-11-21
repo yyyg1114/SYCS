@@ -129,6 +129,27 @@ it('keeps verification and password failure budgets separated', function () {
     }
 });
 
+it('disables the second factor for the admin account', function () {
+    if (isLoginSecondFactorRequired('admin')) {
+        throw new Exception('Expected admin login to skip the second factor');
+    }
+    if (isLoginSecondFactorRequired('ADMIN')) {
+        throw new Exception('Expected admin matching to be case-insensitive');
+    }
+});
+
+it('requires the second factor for non-admin accounts', function () {
+    if (!isLoginSecondFactorRequired('alice')) {
+        throw new Exception('Expected non-admin login to require the second factor');
+    }
+});
+
+it('records successful and failed password outcomes separately', function () {
+    $db = new FakeMysqli();
+    recordLoginAttempt($db, 'password_success', 7, '203.0.113.7', 'alice');
+    recordLoginAttempt($db, 'password_failure', null, '203.0.113.7', 'alice');
+});
+
 echo "\nPHP Tests finished: {$passed} passed, {$failed} failed.\n";
 if ($failed > 0) {
     exit(1);

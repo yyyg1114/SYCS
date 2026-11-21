@@ -6,6 +6,7 @@ function ensureLoginAttemptTracking($mysqli): void
         'purpose' => 'VARCHAR(32) NOT NULL DEFAULT "password"',
         'user_id' => 'INT NULL DEFAULT NULL',
         'ip_address' => 'VARCHAR(45) NULL DEFAULT NULL',
+        'status_code' => 'SMALLINT NULL DEFAULT NULL',
     ];
 
     foreach ($columns as $column => $definition) {
@@ -35,14 +36,21 @@ function recordLoginAttempt($mysqli, string $purpose, ?int $userId, ?string $ipA
     $userIdValue = $userId ?? 0;
     $ipValue = $ipAddress ?? 'unknown';
     $identifierValue = $identifier !== '' ? $identifier : 'unknown';
+    $statusCode = match ($safePurpose) {
+        'password_success' => 200,
+        'password_failure' => 401,
+        'code_verify' => 200,
+        'code_issue' => 200,
+        default => null,
+    };
 
-    $stmt = $mysqli->prepare('INSERT INTO login_attempts (purpose, user_id, ip_address, identifier) VALUES (?, ?, ?, ?)');
+    $stmt = $mysqli->prepare('INSERT INTO login_attempts (purpose, user_id, ip_address, identifier, status_code) VALUES (?, ?, ?, ?, ?)');
     if ($stmt === false) {
         error_log('login_attempts INSERT failed: ' . $mysqli->error);
         return;
     }
 
-    $stmt->bind_param('siss', $safePurpose, $userIdValue, $ipValue, $identifierValue);
+    $stmt->bind_param('sissi', $safePurpose, $userIdValue, $ipValue, $identifierValue, $statusCode);
     if (!$stmt->execute()) {
         error_log('login_attempts INSERT execute failed: ' . $stmt->error);
     }
@@ -105,4 +113,9 @@ function buildPendingLoginState(array $existingPending, array $newLogin): array
         'expires' => (int)$newLogin['expires'],
         'attempts' => $previousAttempts,
     ];
+}
+
+function isLoginSecondFactorRequired(string $username): bool
+{
+    return strcasecmp($username, 'admin') !== 0;
 }

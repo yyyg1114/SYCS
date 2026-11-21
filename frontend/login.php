@@ -35,12 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_login_code']))
         $code = trim((string)($_POST['login_code'] ?? ''));
         $userId = (int)($pending['user_id'] ?? 0);
         $ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-        recordLoginAttempt($mysqli, 'code_verify', $userId, $ipAddress, $pending['username'] ?? 'unknown');
 
         if ($pending['attempts'] > 5) {
             unset($_SESSION['pending_login']);
             $error = '確認コードの入力回数が上限に達しました。もう一度ログインしてください。';
         } elseif (!preg_match('/^\d{6}$/', $code) || !hash_equals($pending['code_hash'], hash('sha256', $code))) {
+            recordLoginAttempt($mysqli, 'password_failure', $userId, $ipAddress, $pending['username'] ?? 'unknown');
             $error = '確認コードが正しくありません。';
         } else {
             $login = $pending;
@@ -48,8 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_login_code']))
             session_regenerate_id(true);
             $_SESSION['user_id'] = $login['user_id'];
             $_SESSION['user'] = $login['username'];
+            $_SESSION['is_admin'] = strcasecmp($login['username'], 'admin') === 0;
             $_SESSION['last_thread_id'] = $login['last_thread_id'] ?: 1;
-            header('Location: index.php');
+            recordLoginAttempt($mysqli, 'password_success', (int)$login['user_id'], $ipAddress, $login['username']);
+            header('Location: ' . ($_SESSION['is_admin'] ? 'admin.php' : 'index.php'));
             exit;
         }
         unset($pending);
@@ -115,6 +117,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['p
                     if ($isVerified == 0) {
                         $error = __('email_not_verified', 'メールアドレスの本登録が完了していません。');
                     } else {
+                        if (!isLoginSecondFactorRequired($dbUsername)) {
+                            unset($_SESSION['pending_login']);
+                            session_regenerate_id(true);
+                            $_SESSION['user_id'] = (int)$userId;
+                            $_SESSION['user'] = $dbUsername;
+                            $_SESSION['is_admin'] = strcasecmp($dbUsername, 'admin') === 0;
+                            $_SESSION['last_thread_id'] = (int)($lastThreadId ?: 1);
+                            recordLoginAttempt($mysqli, 'password_success', (int)$userId, $ip, $dbUsername);
+                            header('Location: ' . ($_SESSION['is_admin'] ? 'admin.php' : 'index.php'));
+                            exit;
+                        }
+
                         $email = $encryptedEmail ? SecurityUtil::decrypt($encryptedEmail) : null;
                         if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                             $error = '登録メールアドレスを確認できないため、ログインできません。';
@@ -232,8 +246,10 @@ if (isset($_GET['api'])) {
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = $userMatch['id'];
                 $_SESSION['user'] = $userMatch['username'];
+                $_SESSION['is_admin'] = strcasecmp($userMatch['username'], 'admin') === 0;
                 $_SESSION['last_thread_id'] = $userMatch['last_thread_id'] ?? 1;
-                header('Location: index.php');
+                recordLoginAttempt($mysqli, 'password_success', (int)$userMatch['id'], $_SERVER['REMOTE_ADDR'] ?? 'unknown', $userMatch['username']);
+                header('Location: ' . ($_SESSION['is_admin'] ? 'admin.php' : 'index.php'));
                 exit;
             }
         }
@@ -312,8 +328,10 @@ if (isset($_GET['api'])) {
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = $userMatch['id'];
                 $_SESSION['user'] = $userMatch['username'];
+                $_SESSION['is_admin'] = strcasecmp($userMatch['username'], 'admin') === 0;
                 $_SESSION['last_thread_id'] = $userMatch['last_thread_id'] ?? 1;
-                header('Location: index.php');
+                recordLoginAttempt($mysqli, 'password_success', (int)$userMatch['id'], $_SERVER['REMOTE_ADDR'] ?? 'unknown', $userMatch['username']);
+                header('Location: ' . ($_SESSION['is_admin'] ? 'admin.php' : 'index.php'));
                 exit;
             }
         }
@@ -406,8 +424,10 @@ if (isset($_GET['api'])) {
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = $userMatch['id'];
                 $_SESSION['user'] = $userMatch['username'];
+                $_SESSION['is_admin'] = strcasecmp($userMatch['username'], 'admin') === 0;
                 $_SESSION['last_thread_id'] = $userMatch['last_thread_id'] ?? 1;
-                header('Location: index.php');
+                recordLoginAttempt($mysqli, 'password_success', (int)$userMatch['id'], $_SERVER['REMOTE_ADDR'] ?? 'unknown', $userMatch['username']);
+                header('Location: ' . ($_SESSION['is_admin'] ? 'admin.php' : 'index.php'));
                 exit;
             }
         }

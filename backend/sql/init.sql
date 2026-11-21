@@ -107,6 +107,7 @@ CREATE TABLE IF NOT EXISTS login_attempts (
     user_id      INT NULL,
     ip_address   VARCHAR(45) NULL,
     identifier   VARCHAR(255) NOT NULL COMMENT 'ユーザー名またはIPアドレス',
+    status_code  SMALLINT NULL DEFAULT NULL,
     attempted_at TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_identifier_time (identifier, attempted_at),
     INDEX idx_purpose_user_time (purpose, user_id, attempted_at),

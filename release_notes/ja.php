@@ -7,6 +7,45 @@
  */
 ?>
 
+<!-- ===== v2.2.49 ===== -->
+<article class="release">
+    <div class="release-header">
+        <span class="version-badge">v2.2.49</span>
+        <span class="release-title">管理者ダッシュボード & ログイン監査強化</span>
+        <span class="release-date">2026-11-21</span>
+    </div>
+    <div class="release-body">
+        <div class="section">
+            <div class="section-title">
+                <span class="dot dot-green"></span> セキュリティ強化 (Security Enhancements)
+            </div>
+            <ul>
+                <li>
+                    <span class="icon">🛡️</span>
+                    <div>
+                        <strong>管理者専用ダッシュボードを追加</strong>
+                        <span class="detail"><code>admin</code> アカウント専用の管理画面を新設し、ユーザー数・スレッド数・メッセージ数・ログイン試行数に加え、最近のユーザーと認証履歴を一目で確認できるようにしました。</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">🔐</span>
+                    <div>
+                        <strong>管理者ログインと認証イベント記録を強化</strong>
+                        <span class="detail"><code>admin</code> は二段階認証を省略して管理画面へ進む一方、一般ユーザーには引き続きメール確認を必須化。ログイン成否をHTTPステータス相当の値とともに記録し、監査ログから認証結果を追跡しやすくしました。</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">✨</span>
+                    <div>
+                        <strong>管理画面の操作性とアクセシビリティを改善</strong>
+                        <span class="detail">レスポンシブレイアウト、キーボードフォーカス表示、テーブル領域のスクロール操作を備え、デスクトップとモバイルの双方で安全かつ快適に管理情報を確認できます。</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</article>
+
 <!-- ===== v2.2.45 ===== -->
 <article class="release">
     <div class="release-header">

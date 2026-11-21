@@ -42,6 +42,30 @@ function getCurrentUser()
 }
 
 /**
+ * 管理者専用ページで認証し、セッション値をDBのアカウント名と照合する。
+ */
+function requireAdmin()
+{
+    global $mysqli;
+    if (!isLoggedIn()) {
+        header('Location: ../frontend/login.php');
+        exit();
+    }
+
+    $userId = (int) Session::getInstance()->get('user_id');
+    $stmt = $mysqli->prepare("SELECT username FROM users WHERE id = ? LIMIT 1");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if (!$row || strcasecmp($row['username'], 'admin') !== 0 || Session::getInstance()->get('is_admin') !== true) {
+        header('Location: ../frontend/index.php');
+        exit();
+    }
+}
+
+/**
  * ログアウト処理
  */
 function logout()

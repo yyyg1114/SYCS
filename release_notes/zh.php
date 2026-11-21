@@ -7,6 +7,45 @@
  */
 ?>
 
+<!-- ===== v2.2.49 ===== -->
+<article class="release">
+    <div class="release-header">
+        <span class="version-badge">v2.2.49</span>
+        <span class="release-title">新增管理仪表盘与登录审计强化</span>
+        <span class="release-date">2026-11-21</span>
+    </div>
+    <div class="release-body">
+        <div class="section">
+            <div class="section-title">
+                <span class="dot dot-green"></span> 安全增强 (Security Enhancements)
+            </div>
+            <ul>
+                <li>
+                    <span class="icon">🛡️</span>
+                    <div>
+                        <strong>新增专属管理仪表盘</strong>
+                        <span class="detail">为 <code>admin</code> 账户新增管理页面，可集中查看用户、主题、消息和登录尝试数量，并浏览近期用户与认证事件。</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">🔐</span>
+                    <div>
+                        <strong>强化管理员登录与认证审计记录</strong>
+                        <span class="detail"><code>admin</code> 账户可直接进入管理页面，普通用户仍需邮件验证码。登录成功或失败会连同 HTTP 风格状态码写入记录，便于追踪和审计。</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">✨</span>
+                    <div>
+                        <strong>提升仪表盘响应式与可访问性</strong>
+                        <span class="detail">新增响应式布局、键盘焦点提示和可滚动表格区域，使管理信息在桌面端和移动端都能安全、清晰地查看。</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</article>
+
 <!-- ===== v2.2.45 ===== -->
 <article class="release">
     <div class="release-header">

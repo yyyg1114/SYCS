@@ -87,6 +87,18 @@ if ($userId && $dbPassword !== null && password_verify($password, $dbPassword)) 
         die("メールアドレスの本登録が完了していません。メールを確認してください。");
     }
 
+    if (!isLoginSecondFactorRequired($dbUsername)) {
+        unset($_SESSION['pending_login']);
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = (int)$userId;
+        $_SESSION['user'] = $dbUsername;
+        $_SESSION['is_admin'] = strcasecmp($dbUsername, 'admin') === 0;
+        $_SESSION['last_thread_id'] = (int)($lastThreadId ?: 1);
+        recordLoginAttempt($mysqli, 'password_success', (int)$userId, $ip, $dbUsername);
+        header("Location: " . (($_SESSION['is_admin']) ? "../frontend/admin.php" : "../frontend/index.php"));
+        exit();
+    }
+
     $email = $encryptedEmail ? SecurityUtil::decrypt($encryptedEmail) : null;
     if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         die("登録メールアドレスを確認できないため、ログインできません。");

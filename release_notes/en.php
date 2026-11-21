@@ -1,3 +1,42 @@
+<!-- ===== v2.2.49 ===== -->
+<article class="release">
+    <div class="release-header">
+        <span class="version-badge">v2.2.49</span>
+        <span class="release-title">Admin Dashboard & Login Auditing</span>
+        <span class="release-date">2026-11-21</span>
+    </div>
+    <div class="release-body">
+        <div class="section">
+            <div class="section-title">
+                <span class="dot dot-green"></span> Security Enhancements
+            </div>
+            <ul>
+                <li>
+                    <span class="icon">🛡️</span>
+                    <div>
+                        <strong>Added a Dedicated Admin Dashboard</strong>
+                        <span class="detail">Introduced an admin-only view for user, thread, message, and login-attempt counts, alongside recent registrations and authentication history.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">🔐</span>
+                    <div>
+                        <strong>Strengthened Admin Login and Audit Tracking</strong>
+                        <span class="detail">The <code>admin</code> account now bypasses the second factor and opens the dashboard directly, while standard users continue to require email verification. Authentication outcomes are stored with HTTP-style status codes for easier auditing.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">✨</span>
+                    <div>
+                        <strong>Improved Dashboard Responsiveness and Accessibility</strong>
+                        <span class="detail">Added responsive layouts, visible keyboard focus, and accessible table scrolling so administrative information remains clear and usable across desktop and mobile screens.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</article>
+
 <!-- ===== v2.2.45 ===== -->
 <article class="release">
     <div class="release-header">
