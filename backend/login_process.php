@@ -115,7 +115,7 @@ if ($userId && $dbPassword !== null && password_verify($password, $dbPassword)) 
     if (!Mailer::sendLoginCode($email, $dbUsername, $code)) {
         die("確認コードを送信できませんでした。しばらくしてから再試行してください。");
     }
-    recordLoginAttempt($mysqli, 'code_issue', (int)$userId, $ip, $dbUsername);
+    recordLoginAttempt($mysqli, 'code_sent', (int)$userId, $ip, $dbUsername);
     $_SESSION['pending_login'] = buildPendingLoginState($existingPending, [
         'user_id' => (int)$userId,
         'username' => $dbUsername,

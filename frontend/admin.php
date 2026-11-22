@@ -73,6 +73,7 @@ $recentLogins = $mysqli->query(
         .muted { color:var(--muted); }
         .status-code { display:inline-block; min-width:52px; padding:5px 8px; border-radius:999px; font-weight:700; text-align:center; }
         .status-code-success { color:#082117; background:#52d6a3; }
+        .status-code-processing { color:#231707; background:#f6b84a; }
         .status-code-failure { color:white; background:#dc3f4f; }
         :focus-visible { outline:3px solid #aeb7ff; outline-offset:3px; }
         @media (max-width:900px) { .shell{grid-template-columns:1fr}.sidebar{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr} main{padding:20px} }
@@ -133,15 +134,31 @@ $recentLogins = $mysqli->query(
                         <tbody>
                         <?php if ($recentLogins): while ($login = $recentLogins->fetch_assoc()):
                             $identifier = htmlspecialchars($login['identifier'] ?? '-', ENT_QUOTES, 'UTF-8');
-                            $purpose = htmlspecialchars($login['purpose'] ?? '-', ENT_QUOTES, 'UTF-8');
+                            $rawPurpose = $login['purpose'] ?? '';
+                            $purpose = match ($rawPurpose) {
+                                'code_verify' => 'code_verified',
+                                'code_issue' => 'code_sent',
+                                'password_success', 'password_failure', 'code_verified', 'code_failure', 'code_sent' => $rawPurpose,
+                                default => 'other',
+                            };
+                            $purpose = htmlspecialchars($purpose, ENT_QUOTES, 'UTF-8');
                             $ip = htmlspecialchars($login['ip_address'] ?? '-', ENT_QUOTES, 'UTF-8');
                             $attempted = htmlspecialchars($login['attempted_at'] ?? '-', ENT_QUOTES, 'UTF-8');
                             $statusCode = (int)($login['status_code'] ?? 0);
                             if ($statusCode === 0) {
-                                $successPurposes = ['password_success', 'code_verify', 'code_issue'];
-                                $statusCode = in_array($login['purpose'], $successPurposes, true) ? 200 : 401;
+                                $statusCode = match ($login['purpose']) {
+                                    'password_success' => 100,
+                                    'code_verified', 'code_verify' => 200,
+                                    'code_sent', 'code_issue' => 102,
+                                    'password_failure', 'code_failure' => 401,
+                                    default => 401,
+                                };
                             }
-                            $statusClass = $statusCode === 200 ? 'status-code-success' : 'status-code-failure';
+                            $statusClass = match ($statusCode) {
+                                100, 200 => 'status-code-success',
+                                102 => 'status-code-processing',
+                                default => 'status-code-failure',
+                            };
                         ?>
                             <tr>
                                 <td><?= $identifier ?></td>

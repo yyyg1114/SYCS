@@ -38,9 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_login_code']))
 
         if ($pending['attempts'] > 5) {
             unset($_SESSION['pending_login']);
+            recordLoginAttempt($mysqli, 'code_failure', $userId, $ipAddress, $pending['username'] ?? 'unknown');
             $error = '確認コードの入力回数が上限に達しました。もう一度ログインしてください。';
         } elseif (!preg_match('/^\d{6}$/', $code) || !hash_equals($pending['code_hash'], hash('sha256', $code))) {
-            recordLoginAttempt($mysqli, 'password_failure', $userId, $ipAddress, $pending['username'] ?? 'unknown');
+            recordLoginAttempt($mysqli, 'code_failure', $userId, $ipAddress, $pending['username'] ?? 'unknown');
             $error = '確認コードが正しくありません。';
         } else {
             $login = $pending;
@@ -50,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_login_code']))
             $_SESSION['user'] = $login['username'];
             $_SESSION['is_admin'] = strcasecmp($login['username'], 'admin') === 0;
             $_SESSION['last_thread_id'] = $login['last_thread_id'] ?: 1;
-            recordLoginAttempt($mysqli, 'password_success', (int)$login['user_id'], $ipAddress, $login['username']);
+            recordLoginAttempt($mysqli, 'code_verified', (int)$login['user_id'], $ipAddress, $login['username']);
             header('Location: ' . ($_SESSION['is_admin'] ? 'admin.php' : 'index.php'));
             exit;
         }
@@ -142,7 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'], $_POST['p
                             } elseif (!Mailer::sendLoginCode($email, $dbUsername, $code)) {
                                 $error = '確認コードを送信できませんでした。しばらくしてから再試行してください。';
                             } else {
-                                recordLoginAttempt($mysqli, 'code_issue', (int)$userId, $ip, $dbUsername);
+                                recordLoginAttempt($mysqli, 'code_sent', (int)$userId, $ip, $dbUsername);
                                 $_SESSION['pending_login'] = buildPendingLoginState($existingPending, [
                                     'user_id' => (int)$userId,
                                     'username' => $dbUsername,

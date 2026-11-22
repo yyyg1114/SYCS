@@ -37,10 +37,11 @@ function recordLoginAttempt($mysqli, string $purpose, ?int $userId, ?string $ipA
     $ipValue = $ipAddress ?? 'unknown';
     $identifierValue = $identifier !== '' ? $identifier : 'unknown';
     $statusCode = match ($safePurpose) {
-        'password_success' => 200,
+        'password_success' => 100,
         'password_failure' => 401,
-        'code_verify' => 200,
-        'code_issue' => 200,
+        'code_verified' => 200,
+        'code_failure' => 401,
+        'code_sent' => 102,
         default => null,
     };
 
@@ -89,7 +90,7 @@ function countRecentLoginAttempts($mysqli, string $purpose, ?int $userId, ?strin
 
 function isLoginCodeIssueRateLimited($mysqli, int $userId, string $ipAddress, int $maxRequests = 3, int $windowSeconds = 900): array
 {
-    $counts = countRecentLoginAttempts($mysqli, 'code_issue', $userId, $ipAddress, $windowSeconds);
+    $counts = countRecentLoginAttempts($mysqli, 'code_sent', $userId, $ipAddress, $windowSeconds);
     $blocked = ($counts['user'] >= $maxRequests) || ($counts['ip'] >= $maxRequests);
     $remaining = max(0, $maxRequests - max($counts['user'], $counts['ip']));
 
