@@ -674,11 +674,11 @@ $initialTab = isset($_GET['create']) ? 'create' : 'join';
             font-weight: 600;
         }
     </style>
-    <script type="module" src="js/webrtc/media-manager.js"></script>
-    <script type="module" src="js/webrtc/signaling-client.js"></script>
-    <script type="module" src="js/webrtc/peer-connection-manager.js"></script>
-    <script type="module" src="js/webrtc/meeting-ui.js"></script>
-    <script type="module" src="js/webrtc/meeting-manager.js"></script>
+    <script src="js/webrtc/media-manager.js"></script>
+    <script src="js/webrtc/signaling-client.js"></script>
+    <script src="js/webrtc/peer-connection-manager.js"></script>
+    <script src="js/webrtc/meeting-ui.js"></script>
+    <script src="js/webrtc/meeting-manager.js"></script>
 </head>
 
 <body>

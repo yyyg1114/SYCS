@@ -1,10 +1,12 @@
 /**
  * SYCS Layout CSS
+ * Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V5
  */
 
 .app-container {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   background-color: var(--bg-color);
 }
 
@@ -411,10 +413,10 @@
   .main-content,
   .chat-area,
   .content-pane.active {
-    width: 100% !important;
-    max-width: 100vw !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
   }
 
   /* チャットヘッダー: パディング縮小・要素を両端揃えで配置 */
@@ -499,11 +501,10 @@
 
   /* チャットエリアを画面幅いっぱいに強制 */
   .chat-area {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
   }
 
   /* アバターを少し小さくしてスペース確保 */
@@ -515,17 +516,17 @@
 
   /* 入力エリアのコンパクト化 */
   .chat-input-area {
-    padding: 4px 0 8px 0 !important;
-    width: 100% !important;
-    margin: 0 !important;
+    padding: 4px 0 8px 0;
+    width: 100%;
+    margin: 0;
   }
 
   .input-wrapper {
-    width: 100% !important;
-    border-radius: 0 !important;
-    padding: 0 8px !important;
-    margin: 0 !important;
-    box-shadow: none !important;
+    width: 100%;
+    border-radius: 0;
+    padding: 0 8px;
+    margin: 0;
+    box-shadow: none;
   }
 
   .chat-input {

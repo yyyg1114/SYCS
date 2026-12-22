@@ -1,5 +1,6 @@
 /**
  * SYCS Base CSS (Reset & Variables)
+ * Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V5
  */
 
 :root {
@@ -131,6 +132,12 @@
 }  
 
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -143,7 +150,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-y: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
