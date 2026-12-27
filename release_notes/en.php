@@ -1,3 +1,61 @@
+
+<!-- ===== v2.2.51 ===== -->
+<article class="release">
+<div class="release-header">
+    <span class="version-badge">v2.2.51</span>
+    <span class="release-title">Mobile Usability</span>
+    <span class="release-date">2026-12-27</span>
+</div>
+<div class="release-body">
+    <div class="section">
+        <div class="section-title">
+            <span class="dot dot-yellow"></span> Improvements & Fixes
+        </div>
+        <ul>
+            <li>
+                <span class="icon">📱</span>
+                <div>
+                    <strong>Redesign of Mobile Header Actions</strong>
+                    <span class="detail">Header actions are consolidated into an accessible menu on narrow screens, with open/close behavior, outside-click dismissal, and Escape-key handling for dependable access to common controls.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+</article>
+
+<!-- ===== v2.2.50 ===== -->
+<article class="release">
+    <div class="release-header">
+        <span class="version-badge">v2.2.50</span>
+        <span class="release-title">Admin Stability Improvements</span>
+        <span class="release-date">2026-12-22</span>
+    </div>
+    <div class="release-body">
+        <div class="section">
+            <div class="section-title">
+                <span class="dot dot-yellow"></span> Improvements &amp; Fixes
+            </div>
+            <ul>
+                <li>
+                    <span class="icon">🛠️</span>
+                    <div>
+                        <strong>Admin and Layout Stability Fixes</strong>
+                        <span class="detail">Refined the admin dashboard presentation, mobile sidebar height and scrolling, and header layout to keep interactions consistent across screen sizes.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">✨</span>
+                    <div>
+                        <strong>Runtime and Regression-Test Improvements</strong>
+                        <span class="detail">Aligned signaling-server file extensions with the runtime environment and expanded authentication and security regression coverage.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</article>
+
 <!-- ===== v2.2.49 ===== -->
 <article class="release">
     <div class="release-header">

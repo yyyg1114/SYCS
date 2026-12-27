@@ -1,5 +1,5 @@
 <?php
-// v2.2.48.9
+// v2.2.50
 
 ini_set('display_errors', getenv('APP_ENV') === 'development' ? '1' : '0');
 ini_set('display_startup_errors', getenv('APP_ENV') === 'development' ? '1' : '0');

@@ -384,6 +384,17 @@
     transition: var(--transition-normal);
 }
 
+.desktop-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-header-menu-btn,
+.mobile-header-menu {
+  display: none;
+}
+
 .search-input-wrapper:focus-within {
     border-color: var(--accent-color);
     background: var(--surface-hover-bg);

@@ -40,6 +40,34 @@ window.toggleSidebar = (f) => import('./modules/ui.js').then(m => m.toggleSideba
 window.toggleThreadBrowser = () => import('./modules/ui.js').then(m => m.toggleThreadBrowser());
 window.toggleAdvancedSearch = () => import('./modules/ui.js').then(m => m.toggleAdvancedSearch());
 window.toggleSearch = (s) => import('./modules/ui.js').then(m => m.toggleSearch(s));
+window.toggleHeaderMenu = (trigger) => {
+    if (!(trigger instanceof Element)) return;
+    const header = trigger.closest(".chat-header");
+    const menu = header?.querySelector(".mobile-header-menu");
+    if (!header || !menu) return;
+
+    if (!menu.dataset.populated) {
+        const desktopActions = header.querySelector(".desktop-header-actions");
+        desktopActions?.querySelectorAll(":scope > *").forEach(action => {
+            const clone = action.cloneNode(true);
+            clone.removeAttribute("id");
+            clone.querySelectorAll("[id]").forEach(element => element.removeAttribute("id"));
+            menu.appendChild(clone);
+        });
+        menu.dataset.populated = "true";
+    }
+
+    document.querySelectorAll(".mobile-header-menu:not([hidden])").forEach(openMenu => {
+        if (openMenu !== menu) {
+            openMenu.hidden = true;
+            const openTrigger = openMenu.parentElement?.querySelector(".mobile-header-menu-btn");
+            openTrigger?.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    menu.hidden = !menu.hidden;
+    trigger.setAttribute("aria-expanded", String(!menu.hidden));
+};
 window.updateMyStatus = (s) => import('./modules/ui.js').then(m => m.updateMyStatus(s));
 window.searchMessages = () => import('./modules/chat.js').then(m => m.searchMessages());
 window.toggleFavorite = () => import('./modules/chat.js').then(m => m.toggleFavorite(currentThreadId));
@@ -109,6 +137,30 @@ window.requestNotificationPermission = requestNotificationPermission;
 document.addEventListener('DOMContentLoaded', () => {
     initApp();
     setupEventListeners();
+
+    document.addEventListener("click", event => {
+        if (!(event.target instanceof Element)) return;
+        const openMenu = event.target.closest(".mobile-header-menu");
+        const trigger = event.target.closest(".mobile-header-menu-btn");
+        if (!openMenu && !trigger) {
+            document.querySelectorAll(".mobile-header-menu:not([hidden])").forEach(menu => {
+                menu.hidden = true;
+                menu.parentElement?.querySelector(".mobile-header-menu-btn")?.setAttribute("aria-expanded", "false");
+            });
+        } else if (openMenu) {
+            const triggerForMenu = openMenu.parentElement?.querySelector(".mobile-header-menu-btn");
+            openMenu.hidden = true;
+            triggerForMenu?.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        document.querySelectorAll(".mobile-header-menu:not([hidden])").forEach(menu => {
+            menu.hidden = true;
+            menu.parentElement?.querySelector(".mobile-header-menu-btn")?.setAttribute("aria-expanded", "false");
+        });
+    });
 });
 
 async function initApp() {

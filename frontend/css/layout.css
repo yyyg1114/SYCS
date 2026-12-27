@@ -383,10 +383,89 @@
 
 
 @media (max-width: 768px) {
+  .thread-actions {
+    position: relative;
+  }
+
+  .thread-actions .desktop-header-actions {
+    display: none;
+  }
+
+  .thread-actions .mobile-header-menu-btn {
+    display: flex;
+  }
+
+  .thread-actions .mobile-header-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(280px, calc(100vw - 16px));
+    max-height: min(70dvh, 420px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 1200;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--panel-bg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .thread-actions .mobile-header-menu:not([hidden]) { 
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .thread-actions .mobile-header-menu > * {
+    min-width: 0;
+  }
+
+  .thread-actions .mobile-header-menu .icon-btn,
+  .thread-actions .mobile-header-menu .btn-primary,
+  .thread-actions .mobile-header-menu .btn-danger {
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    font-size: 0.875rem;
+  }
+
+  .thread-actions .mobile-header-menu [title] {
+    white-space: normal;
+  }
+
+  .thread-actions .mobile-header-menu .icon-btn[title] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-content: start;
+    gap: 8px;
+    padding: 6px 8px;
+  }
+
+  .thread-actions .mobile-header-menu .icon-btn[title]::after {
+    content: attr(title);
+    overflow-wrap: anywhere;
+  }
+
   .sidebar {
     position: fixed;
+    top: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100dvh;
     left: 0;
     transform: translateX(-100%);
+    overflow-x: clip;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidebar-top,
+  .sidebar-bottom {
+    flex-shrink: 0;
   }
   .sidebar.active {
     transform: translateX(0);
