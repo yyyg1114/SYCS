@@ -8,7 +8,7 @@
 require_once __DIR__ . '/SecurityUtil.php';
 require_once __DIR__ . '/LoginSecurity.php';
 
-function ensurePersonalPluginTables($mysqli): void
+function ensurePersonalPluginTables($mysqli, string $feature): void
 {
     $sqlStatements = [
         "CREATE TABLE IF NOT EXISTS personal_collection_folders (
@@ -20,7 +20,7 @@ function ensurePersonalPluginTables($mysqli): void
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
         "CREATE TABLE IF NOT EXISTS personal_collection_items (
             folder_id INT NOT NULL,
-            thread_id INT NOT NOT NULL,
+            thread_id INT NOT NULL,
             PRIMARY KEY (folder_id, thread_id),
             FOREIGN KEY (folder_id) REFERENCES personal_collection_folders(id) ON DELETE CASCADE,
             FOREIGN KEY (thread_id) REFERENCES threads(id) ON DELETE CASCADE
@@ -44,6 +44,15 @@ function ensurePersonalPluginTables($mysqli): void
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
     ];
+    if ($feature === 'collections') {
+        $sqlStatements = array_slice($sqlStatements, 0, 2);
+    } elseif ($feature === 'event-calendar') {
+        $sqlStatements = array_slice($sqlStatements, 2, 1);
+    } elseif ($feature === 'notification-center') {
+        $sqlStatements = array_slice($sqlStatements, 3, 1);
+    } else {
+        $sqlStatements = [];
+    }
 
     foreach ($sqlStatements as $sql) {
         if (!$mysqli->query($sql)) {
