@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS personal_meeting_notes (
+    user_id INT NOT NULL,
+    meeting_id VARCHAR(20) NOT NULL,
+    title VARCHAR(240) NOT NULL DEFAULT '',
+    body TEXT NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, meeting_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

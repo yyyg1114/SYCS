@@ -1,4 +1,50 @@
 
+<!-- ===== v2.2.52 ===== -->
+<article class="release">
+<div class="release-header">
+    <span class="version-badge">v2.2.52</span>
+    <span class="release-title">Personal Extensions and Private Data Foundation</span>
+    <span class="release-date">2026-12-30</span>
+</div>
+<div class="release-body">
+    <div class="section">
+        <div class="section-title">
+            <span class="dot dot-yellow"></span> Improvements &amp; Fixes
+        </div>
+        <ul>
+            <li>
+                <span class="icon">🧩</span>
+                <div>
+                    <strong>Added Account-Specific Extension Management</strong>
+                    <span class="detail">The sidebar now links to an extension management page where each account can install or remove extensions. Only installed extensions appear in the sidebar navigation.</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">📝</span>
+                <div>
+                    <strong>Added Personal Meeting Note Storage</strong>
+                    <span class="detail">Added a storage structure keyed by user and meeting, supporting meeting-note titles, bodies, and update timestamps. Related notes are removed automatically when a user is deleted.</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">🗂️</span>
+                <div>
+                    <strong>Prepared Personal Plugin Data Structures</strong>
+                    <span class="detail">Added account-scoped tables for collection folders, collection items, calendar events, and notification read state. Database initialization now verifies and creates the required personal-plugin tables.</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">✨</span>
+                <div>
+                    <strong>Cleaned Up Page Structure and Loading</strong>
+                    <span class="detail">Removed the duplicated head element on the main page and streamlined the theme initialization script loading structure.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+</article>
+
 <!-- ===== v2.2.51 ===== -->
 <article class="release">
 <div class="release-header">

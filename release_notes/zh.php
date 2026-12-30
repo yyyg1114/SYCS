@@ -7,6 +7,52 @@
  */
 ?>
 
+<!-- ===== v2.2.52 ===== -->
+<article class="release">
+<div class="release-header">
+    <span class="version-badge">v2.2.52</span>
+    <span class="release-title">个人扩展与私有数据基础强化</span>
+    <span class="release-date">2026-12-30</span>
+</div>
+<div class="release-body">
+    <div class="section">
+        <div class="section-title">
+            <span class="dot dot-yellow"></span> 改进与修复 (Improvements &amp; Fixes)
+        </div>
+        <ul>
+            <li>
+                <span class="icon">🧩</span>
+                <div>
+                    <strong>新增按账号管理扩展功能</strong>
+                    <span class="detail">侧边栏现在可进入扩展管理页面，每个账号都能独立安装或卸载扩展；只有已安装的扩展会显示在侧边栏导航中。</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">📝</span>
+                <div>
+                    <strong>新增个人会议笔记保存基础</strong>
+                    <span class="detail">新增以用户和会议组合为键的数据结构，可保存会议笔记标题、正文和更新时间；删除用户时相关会议笔记也会自动删除。</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">🗂️</span>
+                <div>
+                    <strong>完善个人插件数据结构</strong>
+                    <span class="detail">新增按用户管理的收藏文件夹、收藏项、日历事件和通知已读状态表。数据库初始化时也会检查并创建所需的个人插件表。</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">✨</span>
+                <div>
+                    <strong>整理页面结构与加载流程</strong>
+                    <span class="detail">移除主页面重复的 head 元素，并简化主题初始化脚本的加载结构。</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+</article>
+
 <!-- ===== v2.2.51 ===== -->
 <article class="release">
 <div class="release-header">

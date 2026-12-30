@@ -7,6 +7,52 @@
  */
 ?>
 
+<!-- ===== v2.2.52 ===== -->
+<article class="release">
+<div class="release-header">
+    <span class="version-badge">v2.2.52</span>
+    <span class="release-title">個人拡張機能とプライベートデータ基盤の強化</span>
+    <span class="release-date">2026-12-30</span>
+</div>
+<div class="release-body">
+    <div class="section">
+        <div class="section-title">
+            <span class="dot dot-yellow"></span> 改善 & 修正 (Improvements & Fixes)
+        </div>
+        <ul>
+            <li>
+                <span class="icon">🧩</span>
+                <div>
+                    <strong>アカウント別の拡張機能管理を追加</strong>
+                    <span class="detail">サイドバーから拡張機能の管理画面へ移動でき、利用する拡張をアカウントごとにインストール・アンインストールできるようになりました。インストール済みの拡張だけがサイドバーへ表示されます。</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">📝</span>
+                <div>
+                    <strong>個人会議メモの保存基盤を追加</strong>
+                    <span class="detail">ユーザーと会議を組み合わせて、会議メモのタイトル・本文・更新日時を保存できるデータ構造を追加しました。ユーザー削除時には関連メモも自動で削除されます。</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">🗂️</span>
+                <div>
+                    <strong>個人プラグインのデータ構造を整備</strong>
+                    <span class="detail">コレクションフォルダ、コレクション項目、カレンダー予定、通知既読状態をユーザー単位で管理できるテーブルを追加し、データベース初期化時にも必要な構造を確認・作成できるようにしました。</span>
+                </div>
+            </li>
+            <li>
+                <span class="icon">✨</span>
+                <div>
+                    <strong>ページ構造と読み込みを整理</strong>
+                    <span class="detail">メインページの重複した head 要素を整理し、テーマ初期化スクリプトの読み込み構造をすっきりさせました。</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+</article>
+
 <!-- ===== v2.2.51 ===== -->
 <article class="release">
 <div class="release-header">
