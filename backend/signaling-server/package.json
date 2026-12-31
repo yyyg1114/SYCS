@@ -2,10 +2,10 @@
   "name": "sycs-signaling-server",
   "version": "1.0.0",
   "description": "SYCS WebRTC Signaling Server",
-  "main": "server.ts",
+  "main": "server.js",
   "scripts": {
-    "start": "tsx server.ts",
-    "test": "tsx test_auth_dos.ts"
+    "start": "tsx server.js",
+    "test": "tsx test_auth_dos.js"
   },
   "dependencies": {
     "tsx": "^4.23.15",
